@@ -1,229 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f8f6">
-  <meta name="description" content="Sanjeev Khanal: Semi-Qualified Chartered Accountant. Accounting, finance and business.">
-  <title>Sanjeev Khanal</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sanjeev Khanal | Financial Modelling, Analysis &amp; Reporting</title>
+<meta name="description" content="Sanjeev Khanal is a semi-qualified Chartered Accountant based in Kathmandu, working on financial modelling, analysis and reporting through Gongpe Consulting.">
+<link rel="canonical" href="https://sanjeevkhanal.com.np/">
+<meta name="theme-color" content="#e9eef5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Sanjeev Khanal">
+<meta property="og:title" content="Sanjeev Khanal">
+<meta property="og:description" content="Financial modelling, analysis and reporting. Kathmandu, Nepal.">
+<meta property="og:url" content="https://sanjeevkhanal.com.np/">
+<meta property="og:image" content="https://sanjeevkhanal.com.np/sanjeev.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sanjeev Khanal">
+<meta name="twitter:description" content="Financial modelling, analysis and reporting. Kathmandu, Nepal.">
+
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<style>
+  :root {
+    --bg: #e9eef5;
+    --bg-soft: #f4f7fb;
+    --card: #ffffff;
+    --ink: #111827;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --accent: #b5451f;
+    --border: #dce5f0;
+    --shadow: 0 1px 3px rgba(17, 24, 39, 0.04), 0 18px 48px -16px rgba(17, 24, 39, 0.18);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --dur: 220ms;
+  }
+
+  @media (prefers-color-scheme: dark) {
     :root {
-      color-scheme: light;
-      --background: #f7f8f6;
-      --foreground: #17201b;
-      --muted: #68736c;
-      --accent: #278746;
-      --line: #e5e9e5;
+      --bg: #0b111c;
+      --bg-soft: #0d1420;
+      --card: #111827;
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --ink-3: #94a3b8;
+      --accent: #e8a17f;
+      --border: #1e293b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 18px 48px -16px rgba(0, 0, 0, 0.55);
     }
+  }
 
-    * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
 
-    html, body { min-height: 100%; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    height: 100%;
+  }
 
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, var(--bg-soft), transparent 75%),
+      var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.5rem, 4.5vw, 2.25rem);
+    box-shadow: var(--shadow);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    will-change: opacity, transform;
+  }
+
+  .is-ready .card {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Head ---------- */
+  .portrait {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 0 7px var(--bg-soft);
+  }
+
+  .name {
+    margin: 1.35rem 0 0;
+    font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .role {
+    margin: 0.45rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Bio ---------- */
+  .bio {
+    margin: 1.4rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* ---------- Divider ---------- */
+  .divider {
+    border: 0;
+    height: 1px;
+    width: 44%;
+    margin: 1.6rem auto;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-2);
+    text-decoration: none;
+    background: transparent;
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+
+  .contact a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+
+  .contact a:active { transform: scale(0.98); }
+
+  .contact svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Meta ---------- */
+  .meta {
+    margin: 1.6rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-3);
+  }
+
+  .meta .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--border);
+    display: inline-block;
+  }
+
+  /* ---------- Focus ---------- */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .contact a { transition: none; }
+    .contact a:active { transform: none; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: var(--background);
-      color: var(--foreground);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    .page {
-      width: min(100% - 56px, 1080px);
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      padding: 64px 0;
-    }
-
-    .intro {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      align-items: center;
-      gap: clamp(48px, 8vw, 112px);
-    }
-
-    .copy { max-width: 610px; }
-
-    .eyebrow {
-      margin: 0 0 22px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(42px, 6.2vw, 68px);
-      font-weight: 650;
-      letter-spacing: -.055em;
-      line-height: 1.04;
-    }
-
-    .designation {
-      margin: 17px 0 0;
-      color: #39443d;
-      font-size: clamp(16px, 2vw, 19px);
-      font-weight: 500;
-      letter-spacing: -.025em;
-      line-height: 1.5;
-    }
-
-    .fields {
-      margin: 35px 0 20px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 650;
-      letter-spacing: .035em;
-    }
-
-    .description {
-      max-width: 570px;
-      margin: 0;
-      color: #4d5851;
-      font-size: clamp(16px, 1.8vw, 18px);
-      line-height: 1.85;
-      letter-spacing: -.012em;
-    }
-
-    .current {
-      margin: 25px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .current a {
-      color: var(--foreground);
-      font-weight: 600;
-      text-decoration: none;
-      text-underline-offset: 4px;
-      border-bottom: 1px solid #b9c7bd;
-      transition: color .2s ease, border-color .2s ease;
-    }
-
-    .current a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-top: 38px;
-      padding-top: 21px;
-      border-top: 1px solid var(--line);
-    }
-
-    .links a {
-      color: #47534b;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .links a:hover { color: var(--accent); }
-
-    .portrait-wrap {
-      width: 100%;
-      max-width: 340px;
-      justify-self: end;
-      position: relative;
-    }
-
-    .portrait {
+      background: #ffffff;
+      padding: 0;
       display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 3px;
-      background: #e8ece8;
+      color: #000;
     }
-
-    @media (max-width: 760px) {
-      .page {
-        width: min(100% - 40px, 520px);
-        padding: 42px 0;
-      }
-
-      .intro {
-        grid-template-columns: 1fr;
-        gap: 34px;
-      }
-
-      .portrait-wrap {
-        grid-row: 1;
-        justify-self: start;
-        width: min(54%, 220px);
-      }
-
-      .copy { grid-row: 2; }
-
-      .eyebrow { margin-bottom: 16px; }
-
-      .fields { margin-top: 27px; }
-
-      .links { margin-top: 29px; }
+    .card {
+      border: 1px solid #ccc;
+      box-shadow: none;
+      max-width: 100%;
+      opacity: 1;
+      transform: none;
+      page-break-inside: avoid;
     }
-
-    @media (max-width: 380px) {
-      .page { width: calc(100% - 32px); }
-      .portrait-wrap { width: 58%; }
-      .links { gap: 17px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+    .contact a { border: 1px solid #999; color: #000; }
+  }
+</style>
 </head>
+
 <body>
-  <main class="page">
-    <section class="intro" aria-label="Introduction">
-      <div class="copy">
-        <p class="eyebrow">Nepal</p>
-        <h1>Sanjeev Khanal</h1>
-        <p class="designation">Semi-Qualified Chartered Accountant</p>
 
-        <p class="fields">Accounting <span aria-hidden="true">·</span> Finance <span aria-hidden="true">·</span> Business</p>
+<main class="card">
 
-        <p class="description">
-          A finance and accounting professional interested in understanding businesses,
-          analysing financial information and developing practical solutions to business problems.
-        </p>
+  <header>
+    <img src="sanjeev.jpg" alt="Portrait of Sanjeev Khanal" class="portrait" width="104" height="104" fetchpriority="high">
+    <h1 class="name">Sanjeev Khanal</h1>
+    <p class="role">Semi-Qualified Chartered Accountant</p>
+  </header>
 
-        <p class="current">
-          Currently engaged in financial consulting through
-          <a href="https://consulting.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Consulting</a>.
-        </p>
+  <p class="bio">
+    I help businesses and finance teams in Nepal with financial modelling,
+    analysis and reporting. I work through Gongpe Consulting.
+  </p>
 
-        <nav class="links" aria-label="Social and contact links">
-          <a href="https://www.linkedin.com/in/sanjeev-khanal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://consulting.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Consulting</a>
-        </nav>
-      </div>
+  <hr class="divider" aria-hidden="true">
 
-      <div class="portrait-wrap">
-        <img class="portrait" src="sanjeev.jpg" alt="Portrait of Sanjeev Khanal">
-      </div>
-    </section>
-  </main>
+  <nav class="contact" aria-label="Contact">
+    <a href="mailto:consulting@gongpe.com" aria-label="Send an email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Email
+    </a>
+    <a href="tel:+9779705005200" aria-label="Place a call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a href="https://consulting.gongpe.com" target="_blank" rel="noopener" aria-label="Visit Gongpe Consulting">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      Gongpe
+    </a>
+  </nav>
+
+  <p class="meta">
+    <span>Kathmandu, Nepal</span>
+    <span class="dot" aria-hidden="true"></span>
+  </p>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function reveal() {
+    document.body.classList.add('is-ready');
+  }
+
+  if (reduceMotion) {
+    reveal();
+  } else {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(reveal);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
